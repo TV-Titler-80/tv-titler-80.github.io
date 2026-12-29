@@ -15,9 +15,17 @@ assert(
     js
   )
 );
+// The canonical link identifies the online copy. It loads no runtime asset.
+const canonical = html.match(/<link rel="canonical" href="(https:\/\/[^"]+\/)">/);
+assert(canonical, 'Expected one absolute canonical URL for the editor');
+const site = canonical[1];
+assert(html.includes(`<meta property="og:url" content="${site}">`));
+assert(html.includes(`<meta property="og:image" content="${site}branding/github-social-preview.png">`));
+assert(fs.existsSync(path.join(__dirname, '..', 'branding', 'github-social-preview.png')));
+assert(read('sitemap.xml').includes(`<loc>${site}</loc>`));
 assert(
   !/<(?:script|img|iframe|video|link)\b[^>]+(?:href|src)="https?:|@import\s+|url\(["']?https?:/i.test(
-    html + css
+    html.replace(canonical[0], '') + css
   )
 );
 assert(!/;base64,|<style>|<script>/.test(html));

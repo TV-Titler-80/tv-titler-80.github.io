@@ -1,6 +1,8 @@
 # ![TV Titler 80](branding/github-header.svg)
 
-Make 4:3 broadcast titles in the style of the 1980s and 1990s. Roll credits over a local video, design a lower third or watch a ticker pass through a simulated analogue TV and tape chain. Hide the title layers to use the editor as an analogue video simulator.
+**[Open TV Titler 80](https://hsieminski.github.io/tv-titler-80/)** · [Polish interface](https://hsieminski.github.io/tv-titler-80/?lang=pl) · [Download offline ZIP](https://github.com/hsieminski/tv-titler-80/archive/refs/heads/main.zip)
+
+**TV Titler 80** is a free, browser-based television character generator and analogue video simulator. Create 4:3 broadcast titles, rolling credits, crawls and lower thirds in the style of the 1980s and 1990s. Try VHS, S-VHS and Betacam SP effects in PAL, SECAM or NTSC. Your footage stays on your device.
 
 [Quick start](#run-it) · [Typefaces](FONTS.md) · [Signal model](SIGNAL.md) · [Translation](TRANSLATING.md) · [Contributing](CONTRIBUTING.md) · [Publishing](PUBLISHING.md) · [Credits](CREDITS.md) · [MIT licence](LICENSE)
 
@@ -22,11 +24,11 @@ These [examples](examples/) were made with TV Titler 80. The dates describe the 
 
 ## Run it
 
-1. Download the ZIP from **Releases** if available, or choose **Code → Download ZIP**. Extract the entire folder.
-2. Open `index.html` in a recent browser. Chrome or Edge on a desktop is a good starting point. No installation, local server or build step is required.
-3. Press Play to watch the introduction. Choose **Project → Sample projects** to load a different scene. Choose **Project → Restore introduction...** to return to the opening roll.
+**Online.** [Open the editor](https://hsieminski.github.io/tv-titler-80/) and press Play below the preview. To try the effects straight away, open the [SECAM VHS sample](https://hsieminski.github.io/tv-titler-80/?project=secam_early-1980s-cg_vhs). Hide the title layers to use the signal effects on their own.
 
-The same files work on [GitHub Pages](PUBLISHING.md). Use a phone to try a scene or check a short preview. A larger screen is useful for timeline work. Export speed, available encoders and memory limits depend on your device.
+**Offline.** [Download the current version](https://github.com/hsieminski/tv-titler-80/archive/refs/heads/main.zip), extract the entire folder and open `index.html` in a recent browser. Chrome or Edge on a desktop is a good starting point. No installation, local server or build step is required.
+
+Choose **Project → Sample projects** to load a different scene or **Project → Restore introduction...** to return to the opening roll. Use a phone to try a scene or check a short preview. A larger screen is useful for timeline work. Export speed, available encoders and memory limits depend on your device.
 
 The interface and built-in help are available in English and Polish. The editor opens in English by default. Choose Polish from the language menu or bookmark the editor URL with `?lang=pl`. Switching languages preserves your titles and custom names. The editor does not store preferences. See the [translation guide](TRANSLATING.md) to edit the help text or add a language.
 
