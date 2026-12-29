@@ -1,0 +1,20 @@
+.DS_Store
+*.titler.json
+*.raster.json
+__pycache__/
+node_modules/
+.venv/
+
+# Local QA captures and packaging output
+*.zip
+*.mov
+*.mp4
+!/examples/*.mp4
+*.webm
+*.ref
+*.log
+.env
+.env.*
+Thumbs.db
+.idea/
+.vscode/
