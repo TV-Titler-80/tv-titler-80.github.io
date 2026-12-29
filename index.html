@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="TV Titler 80 · 1980s broadcast titles, roll and crawl, video backgrounds and analogue tape simulation.">
+<link rel="icon" href="data:,">
+<title>TV Titler 80 – television character generator</title>
+<link rel="stylesheet" href="styles/fonts.css">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="mast">
+   <h1><span data-icon="Tv"></span>TV Titler 80</h1>
+   <span class="intro">A television titler inspired by the 1980s</span>
+   <div class="languages">
+    <select id="language" aria-label="Language" title="Language" translate="no"></select>
+   </div>
+  </div>
+  <div class="toolbar">
+    <div class="file">
+      <button id="project" aria-haspopup="true" aria-expanded="false">Project...</button>
+      <div id="menu" class="menu" hidden>
+        <button id="rename">Rename...</button>
+        <button id="save">Save project</button>
+        <button id="open">Open project...</button>
+        <button id="demos" aria-expanded="false" aria-controls="examples">Sample projects</button>
+        <div id="examples" hidden></div>
+        <button id="reset">Reset project...</button>
+      </div>
+    </div>
+    <strong id="projName" translate="no">Untitled project</strong>
+    <button id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+    <button id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+    <span class="spacer"></span>
+    <a id="help" href="#manual">Help and sources</a>
+    <button id="export" class="primary">Export</button>
+  </div>
+</header>
+<hr>
+<main>
+ <div class="desk">
+  <div class="topbar">
+    <b id="monitorLabel">Preview</b>
+    <span id="standardReadout" translate="no"></span>
+    <span class="spacer"></span>
+    <label><input id="safe" type="checkbox" title="Safe areas (G)"> Safe areas</label>
+    <button id="full" title="Full screen (F)">Full screen</button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="screen" id="screen">
+      <canvas id="output" width="768" height="576" aria-label="4 by 3 output"></canvas>
+      <div id="guides" hidden><div></div></div>
+      <div id="clipGuide" hidden></div>
+      <div id="selection" hidden></div>
+      <button id="exitFull">Exit full screen</button>
+    </div>
+  </div>
+  <div class="playrow">
+      <div class="strip">
+       <button id="first" title="Start (Home)"></button>
+       <button id="prev" title="Previous frame"></button>
+       <button id="play" title="Play (Space)"></button>
+       <button id="next" title="Next frame"></button>
+       <button id="last" title="End (End)"></button>
+      </div>
+      <samp><span id="tc">00:00:00</span> / <span id="endTC">00:10:00</span></samp>
+      <span class="spacer"></span>
+      <label><input type="checkbox" id="repeat" checked title="Loop preview (L)"> Loop</label>
+      <button id="duration" title="Scene duration">Duration <span>10 s</span></button>
+  </div>
+  <div id="timeline" role="region" aria-label="Timeline">
+   <div class="timeHead">
+    <div class="stackTitle"><b>Layers</b>
+     <button id="raise" title="Move layer up"></button>
+     <button id="lower" title="Move layer down"></button>
+     <button id="newTrack" title="Add layer"></button>
+    </div>
+    <div class="ruler">
+     <div id="ticks" aria-hidden="true"></div>
+     <input type="range" min="0" max="499" value="0" id="seek" aria-label="Timeline">
+     <i class="pin"></i>
+    </div>
+   </div>
+   <div id="lanes"></div>
+  </div>
+  <fieldset class="presets">
+    <legend>Title templates</legend>
+    <div id="presets"></div>
+  </fieldset>
+ </div>
+ <aside>
+   <nav id="tabs" aria-label="Editing">
+    <button data-tab="text">Text</button>
+    <button data-tab="motion">Motion</button>
+    <button data-tab="clip">Crop</button>
+    <button data-tab="bg">Background</button>
+    <button data-tab="fx">Signal</button>
+   </nav>
+   <div id="panel" tabindex="-1"></div>
+ </aside>
+</main>
+<footer><span id="signalSummary"></span><span class="spacer"></span><a id="privacy" href="#privacy">Privacy and licences</a></footer>
+</div>
+<dialog id="dialog" aria-labelledby="modalHeading"><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="localFont" hidden type="file" accept=".ttf,.otf,.woff,.woff2" multiple>
+<input id="localMedia" hidden type="file" accept="image/*,video/*,.mov,.webm,.mp4,.m4v">
+<input id="localProject" hidden type="file" accept=".json,.raster">
+<img hidden alt="" id="building" src="images/building.jpg">
+<img hidden alt="" id="meadow" src="images/meadow.jpg">
+<img hidden alt="" id="parliament" src="images/parliament.jpg">
+<script src="scripts/base.js"></script>
+<script src="scripts/model.js"></script>
+<script src="scripts/icons.js"></script>
+<script src="compat/projects.js"></script>
+<script src="scripts/labels.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="languages/en.js"></script>
+<script src="languages/pl.js"></script>
+<!-- Add one script here for each additional language. -->
+<script src="scripts/blanking.js"></script>
+<script src="scripts/bars.js"></script>
+<script src="scripts/render.js"></script>
+<script src="scripts/tape.js"></script>
+<script src="scripts/betacam.js"></script>
+<script src="scripts/secam.js"></script>
+<script src="scripts/signal.js"></script>
+<script src="scripts/transport.js"></script>
+<script src="scripts/studiogl.js"></script>
+<script src="scripts/codecs.js"></script>
+<script src="scripts/timeline.js"></script>
+<script src="scripts/panels.js"></script>
+<script src="scripts/app.js"></script>
+<script src="scripts/help.js"></script>
+<script src="scripts/io.js"></script>
+</body></html>
