@@ -1,13 +1,13 @@
-# TV Titler 80
+# ![TV Titler 80](branding/github-header.svg)
 
 Make 4:3 broadcast titles in the style of the 1980s and 1990s. Roll credits over a local video, design a lower third or watch a ticker pass through a simulated analogue TV and tape chain. Hide the title layers to use the editor as an analogue video simulator.
 
 [Quick start](#run-it) · [Typefaces](FONTS.md) · [Signal model](SIGNAL.md) · [Translation](TRANSLATING.md) · [Contributing](CONTRIBUTING.md) · [Publishing](PUBLISHING.md) · [Credits](CREDITS.md) · [MIT licence](LICENSE)
 
-| Late 1970s · SECAM | Early 1980s · NTSC | Early 1990s · PAL |
+| Late 1970s · SECAM | Early 1980s · NTSC | Mid-1990s · PAL |
 | --- | --- | --- |
-| ![Widely spaced capitals over colour bars with satellite interference](examples/SECAM_color-bars_vhs_satellite_1970s.png) | ![A turquoise title and white subtitle over a mountain meadow](examples/NTSC_meadow_vhs_satellite_1980s.png) | ![A bold cyan title with a black shadow over PAL colour bars](examples/PAL_color-bars_vhs_worn-tape_1990s.png) |
-| [Satellite feed on VHS (MP4)](examples/SECAM_color-bars_vhs_satellite_1970s.mp4) | [Satellite feed on VHS (MP4)](examples/NTSC_meadow_vhs_satellite_1980s.mp4) | [Worn VHS tape (MP4)](examples/PAL_color-bars_vhs_worn-tape_1990s.mp4) |
+| ![Widely spaced capitals over colour bars with satellite interference](examples/SECAM_color-bars_vhs_satellite_1970s.png) | ![A turquoise title and white subtitle over a mountain meadow](examples/NTSC_meadow_vhs_satellite_1980s.png) | ![A mid-1990s title over PAL colour bars on a worn Betacam SP tape](examples/PAL_color-bars_betacam_worn-tape_1990s.png) |
+| [Satellite feed on VHS (MP4)](examples/SECAM_color-bars_vhs_satellite_1970s.mp4) | [Satellite feed on VHS (MP4)](examples/NTSC_meadow_vhs_satellite_1980s.mp4) | [Worn Betacam SP tape (MP4)](examples/PAL_color-bars_betacam_worn-tape_1990s.mp4) |
 
 These [examples](examples/) were made with TV Titler 80. The dates describe the lettering styles. Each clip lasts five seconds.
 
@@ -15,7 +15,7 @@ These [examples](examples/) were made with TV Titler 80. The dates describe the 
 <summary>Compare more examples, including clean titles and Betacam SP</summary>
 
 - **Late 1970s.** Compare the SECAM satellite example above with the [NTSC still (PNG)](examples/NTSC_color-bars_vhs_satellite_1970s.png) or [NTSC clip (MP4)](examples/NTSC_color-bars_vhs_satellite_1970s.mp4).
-- **Early 1990s.** Compare [clean PAL (PNG)](examples/PAL_color-bars_clean-feed_1990s.png) with the worn PAL tape above and [worn SECAM VHS (PNG)](examples/SECAM_color-bars_vhs_worn-tape_1990s.png). The [transparent PAL overlay (PNG)](examples/PAL_titles_clean-feed-transparent_1990s.png) shows just the lettering and shadows.
+- **Early 1990s.** Compare [clean PAL (PNG)](examples/PAL_color-bars_clean-feed_1990s.png) with [worn SECAM VHS (PNG)](examples/SECAM_color-bars_vhs_worn-tape_1990s.png). The [transparent PAL overlay (PNG)](examples/PAL_titles_clean-feed-transparent_1990s.png) shows just the lettering and shadows.
 - **Late 1990s.** Compare a simulated NTSC Betacam SP [master tape (PNG)](examples/NTSC_color-bars_betacam_master-tape_1990s.png) with a [worn tape (PNG)](examples/NTSC_color-bars_betacam_worn-tape_1990s.png). [Watch the worn tape clip (MP4)](examples/NTSC_color-bars_betacam_worn-tape_1990s.mp4).
 
 </details>
@@ -151,6 +151,7 @@ No build step or runtime packages are required. The order of the classic scripts
 | `styles/`, `fonts/` | Stylesheets and 14 local WOFF2 files covering seven families in regular and bold. |
 | `images/`, `compat/` | Original JPEGs and byte-identical copies encoded in separate scripts for browsers that restrict canvas access on local file URLs. |
 | `examples/` | Nine PNG stills and five MP4 clips for this guide. The editor runs without them. |
+| `branding/` | [Black logo](branding/tv-titler_logo.svg), [white logo](branding/tv-titler_logo-white.svg), [app icon](branding/tv-titler_icon.svg), browser icons and GitHub artwork. |
 | `tests/`, `tools/` | Optional [regression tests](tests/README.md) and helpers for regenerating the project and image data. |
 
 After changing a sample JPEG, update its credit and run `node tools/prepare-images.mjs`. After editing a bundled project, run `node tools/prepare-projects.mjs`. Commit the updated files in `compat/` with the sources. Translation edits take effect on reload.

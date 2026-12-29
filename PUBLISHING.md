@@ -41,6 +41,12 @@ Check both printed identities before creating the first commit. A change to the 
 4. After deployment, check the address in **Settings → Pages**. With the example account and repository name, the expected address is `https://hsieminski.github.io/tv-titler-80/`. A custom domain or a different repository name changes the address.
 5. Test the actual URL on a desktop and a phone. Add the confirmed link to the repository’s **Website** field and the README.
 
+### Repository artwork
+
+The README displays the [project header](branding/github-header.svg) automatically. To set the image used when someone shares the repository link, open **Settings → General → Social preview → Edit → Upload an image** and choose [github-social-preview.png](branding/github-social-preview.png) (1280 × 640). GitHub enables first-time uploads for public repositories. See [GitHub’s social preview guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview).
+
+The logo and icon in `branding/` are the source files for the other sizes and layouts. To update the artwork, edit `tv-titler_logo.svg` and `tv-titler_icon.svg`, then run `node tools/prepare-branding.mjs` with Inkscape on your PATH. Commit the regenerated files with `index.html`. The editor and offline checks use the files already in the repository.
+
 ### Test direct links
 
 Append the following suffixes to the editor address, including its trailing slash.
