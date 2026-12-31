@@ -12,9 +12,9 @@ Na początek kliknij przycisk odtwarzania pod oknem podglądu. Pozostałe przyk�
 
 ## Napisy i warstwy
 
-Aby edytować napis, kliknij go w oknie podglądu lub wybierz jego nazwę na osi czasu. Treść i wygląd napisu zmienisz w zakładce **Tekst**.
+Aby edytować napis, kliknij go w oknie podglądu lub wybierz jego nazwę na osi czasu. Treść i wygląd napisu zmienisz w zakładce **Tekst**. Trzy przyciski obok opcji **Wersaliki** pozwalają wyrównać wiersze do lewej, wyśrodkować je lub wyrównać do prawej. Aby przesunąć cały napis, przeciągnij go w oknie podglądu.
 
-Napis nieruchomy możesz przeciągnąć w dowolne miejsce kadru. Jeśli napis przewija się w górę lub w dół, możesz przesunąć go na boki. Poziomy pasek możesz podnieść lub opuścić.
+W zakładce **Ruch** wybierz **Bez ruchu** lub jeden z czterech kierunków przewijania. Napis nieruchomy możesz umieścić w dowolnym miejscu kadru. Napis przewijany w pionie możesz przesuwać na boki, a poziomy pasek podnieść lub opuścić.
 
 Aby ukryć warstwę, kliknij ikonę oka obok jej nazwy. Kliknij ponownie, aby wyświetlić warstwę. W ten sposób porównasz tę samą klatkę z napisem i bez niego.
 
@@ -96,7 +96,7 @@ Wahania koloru i smużenie najłatwiej zauważyć na intensywnej czerwieni. W sy
 
 Włącz **Duże zaniki sygnału** i kliknij **Przejdź do zaniku**. Przycisk **Inny rozkład** zmienia czas i miejsce występowania zaników. Jeśli w scenie nie ma żadnego zaniku, zmniejsz wartość w polu **Średni odstęp** lub wydłuż scenę.
 
-W trybie Betacam SP magnetowid uzupełnia brakującą informację o jasności na podstawie poprzednich linii obrazu. Ustaw **Rozmycie zaniku** na 55% i stopniowo zmniejszaj kompensację. Zobaczysz, jak w uszkodzonym fragmencie narasta szum.
+W trybach **Betacam SP** i **Kopia SP** większość dużych zaników trwa jedną klatkę. Gdy ustawisz **Kompensację zaników** na 100%, magnetowid powtórzy w całym uszkodzonym pasie sygnał jasności z ostatniej nieuszkodzonej linii. Każda linia zachowa własny kolor. Im mniejsza kompensacja, tym więcej widać szumu. Suwak **Rozmycie zaniku** zmiękcza ten szum oraz górną i dolną krawędź pasa.
 
 Przy włączonym odbiorze TV możesz też odtworzyć zakłócenia typowe dla słabego sygnału z satelity analogowego. Na obrazie pojawią się krótkie jasne i ciemne kreski. Suwakami ustawisz ich liczbę i intensywność.
 
@@ -415,7 +415,7 @@ Kod programu i dokumentację udostępniono na licencji MIT. Ikony Lucide są obj
     "dropoutSoftness": "Rozmycie zaniku",
     "goToDropout": "Przejdź do zaniku",
     "reshuffle": "Inny rozkład",
-    "atHighCompensationTheDeckMainly": "Przy silnej kompensacji magnetowid uzupełnia ubytki głównie sygnałem jasności z poprzednich linii. Suwak „Rozmycie zaniku” działa tylko w miejscu zakłócenia.",
+    "atHighCompensationTheDeckMainly": "Większość zaników trwa jedną klatkę. Magnetowid powtarza sygnał jasności z linii tuż nad zanikiem. Suwak „Rozmycie zaniku” wpływa na krawędzie pasa i widoczny w nim szum.",
     "shortBurstsOfLightAndDark": "Krótkie serie jasnych i ciemnych smug pojawiają się niezależnie od drobnych zaników.",
     "analogueSatellite": "Analogowa telewizja satelitarna",
     "satelliteFmInterference": "Zakłócenia sygnału satelitarnego (FM)",

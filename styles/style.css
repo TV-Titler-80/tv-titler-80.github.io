@@ -598,6 +598,42 @@ legend,
   flex: auto;
   padding-inline: 6px;
 }
+.seg.alignment {
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+.alignment button {
+  min-width: 32px;
+}
+.seg.motionChoices {
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 3px;
+}
+.motionChoices button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.motionChoices [data-choice='still'] {
+  grid-row: span 2;
+  flex-direction: column;
+  padding-inline: 12px;
+}
+:is(.motionChoices, .alignment) [aria-pressed='true'] .icon {
+  color: #000080;
+  stroke-width: 2.5;
+}
+@media (max-width: 460px) {
+  .seg.motionChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .motionChoices [data-choice='still'] {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+}
 .position {
   display: flex;
   gap: 14px;

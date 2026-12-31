@@ -160,6 +160,7 @@ const studioSteps = {
  }`,
   faultsPass: `
  uniform int slots;
+ uniform bool singleLine;
  uniform float lossWeights[8];
  void main(){
    ivec2 p=ivec2(gl_FragCoord.xy);
@@ -178,15 +179,19 @@ const studioSteps = {
        repl=vec3(ev.w>0.?255.:0.);
      }else{
        int source=int(ev.z);
-       int one=source+((p.y-source)&1);
-       int other=source*2+1-one;
        float level=0.;
-       for(int i=-4;i<=4;i++){
-         int x=clamp(p.x+i,0,719);
-         float v;
-         if(source<0) v=grain(x,p.y,49);
-         else v=mix(atPx(raw,ivec2(x,one)).x,atPx(raw,ivec2(x,other)).x,lossWeights[5]);
-         level+=v*lossWeights[abs(i)];
+       if(singleLine && source>=0){
+         level=atPx(raw,ivec2(p.x,source)).x;
+       }else{
+         int one=source+((p.y-source)&1);
+         int other=source*2+1-one;
+         for(int i=-4;i<=4;i++){
+           int x=clamp(p.x+i,0,719);
+           float v;
+           if(source<0) v=grain(x,p.y,49);
+           else v=mix(atPx(raw,ivec2(x,one)).x,atPx(raw,ivec2(x,other)).x,lossWeights[5]);
+           level+=v*lossWeights[abs(i)];
+         }
        }
        if(source<0){
          k*=min(1.,min((t+1.)*.38,(ev.y-t)*.24));
@@ -455,6 +460,7 @@ function makeStudio() {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, plan.slots, h, 0, gl.RGBA, gl.FLOAT, plan.data);
         const u = stage('faultsPass', dst, base);
         gl.uniform1i(u.slots, plan.slots);
+        gl.uniform1i(u.singleLine, plan.singleLine ? 1 : 0);
         if (plan.kernel) gl.uniform1fv(u.lossWeights, plan.kernel);
         run();
         base = dst;

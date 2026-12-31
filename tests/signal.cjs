@@ -166,7 +166,35 @@ for (const mode of ['vhs', 'svhs']) {
 assert.equal(secamTrails(100, 12)[1], secamTrails(102, 12)[1]);
 assert.equal(secamTrails(102, 12)[0], secamTrails(104, 12)[0]);
 
-// Repeated field lines in Betacam, intermittent streaks in VHS.
+// SP timing is independent of band height. Both presets share the same
+// clock. The rare second frame must hold the same row as the first.
+for (const system of ['pal', 'secam', 'ntsc', 'ntsc59']) {
+  const h = system.startsWith('ntsc') ? 480 : 576;
+  for (const profile of ['sp', 'spCopy']) {
+    Object.assign(S, initial(), tapeProfiles[profile], { system, majorLoss: true, lossInterval: 1 });
+    let doubles = 0;
+    for (let i = 0; i < 600; i++) {
+      const start = lossStart(i);
+      S.lossSize = 100;
+      const first = lossPlan(start, h);
+      assert(first?.singleLine);
+      // The line table is reused on the next call.
+      const top = first.data.findIndex((v, j) => j % 4 === 1 && v > 0);
+      const next = lossPlan(start + 1, h);
+      if (next) {
+        doubles++;
+        assert.equal(next.data.findIndex((v, j) => j % 4 === 1 && v > 0), top);
+      }
+      assert.equal(lossPlan(start + 2, h), null);
+      assert.equal(lossPlan(start + 3, h), null);
+      S.lossSize = 1;
+      assert.equal(!!lossPlan(start + 1, h), !!next);
+    }
+    assert(doubles > 0 && doubles < 60, system + ' ' + profile + ' dropout duration');
+  }
+}
+
+// Single held luma line in Betacam, intermittent streaks in VHS.
 for (const system of ['pal', 'secam', 'ntsc', 'ntsc59']) {
   Object.assign(S, initial(), { system, majorLoss: true, lossInterval: 3, spDoc: 100, tapeKind: 'sp' });
   const start = lossStart(0);
@@ -179,6 +207,7 @@ for (const system of ['pal', 'secam', 'ntsc', 'ntsc59']) {
   assert(index > 0);
   const row = (index - 1) / 4;
   assert.equal(event.data[index], 720);
+  assert.equal(event.data[index + 1], row - 1);
   // A pair of grey lines with separate vertical and horizontal detail
   // precedes a coloured field. Copying whole RGB lines would erase R'-B'.
   const art = pattern((x, y) => {
@@ -206,10 +235,14 @@ for (const system of ['pal', 'secam', 'ntsc', 'ntsc59']) {
   };
   const diffX = (pixels) => Math.abs(luma(pixels) - luma(pixels, 1));
   const diffY = (pixels) => Math.abs(luma(pixels) - luma(pixels, 0, 1));
-  assert(diffX(hard) > 34 && diffY(hard) > 38);
-  assert(diffX(smooth) < 2 && diffY(smooth) < 13 && diffY(wide) < 9);
+  for (const pixels of [hard, smooth, wide]) {
+    assert(diffX(pixels) > 34);
+    assert.equal(diffY(pixels), 0);
+    assert(Math.abs(luma(pixels) - rgb(art, 350, row - 1)[0]) < 0.6);
+  }
   const [r, , b] = rgb(smooth, 350, row + 4);
-  assert(Math.abs(r - b - 78 * 0.945) < 1.1);
+  assert.equal(r - b, 78);
+  assert.deepEqual(rgb(hard, 350, row), rgb(hard, 350, row + 4));
   assert.notDeepEqual(rgb(smooth, 350, row), rgb(smooth, 350, row + 4));
   const noiseSharp = result(0, 0),
     noiseSoft = result(100, 0);

@@ -256,8 +256,10 @@ panel.onclick = (e) => {
     return;
   }
   if (k || p) {
+    const keepFocus = (p === 'align' || p === 'anim') && b.matches(':focus-visible');
     setKey(k || p, k ? !value(k) : b.dataset.choice);
     pane();
+    if (keepFocus) panel.querySelector(`[data-prop="${p}"][aria-pressed="true"]`)?.focus({ preventScroll: true });
     return;
   }
   if (b.dataset.anchor !== undefined) {
@@ -515,15 +517,10 @@ out.onpointerdown = (e) => {
     idx = hit(x, y);
   if (idx < 0) return;
   pause();
-  S.active = idx;
-  if (!['text', 'motion', 'clip'].includes(mode)) mode = 'text';
-  pane();
-  updateTimeline();
+  selectTrack(idx);
   revealLane();
-  lastMutation = '';
   drag = { x, y, sx: layer().x, sy: layer().y, moved: false };
   out.setPointerCapture(e.pointerId);
-  highlight();
 };
 out.onpointermove = (e) => {
   const [x, y] = coords(e);

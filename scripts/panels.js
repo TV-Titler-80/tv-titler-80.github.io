@@ -28,8 +28,44 @@ const colour = (k, label) =>
   `<input type="color" data-bind="${k}" value="${value(k)}" aria-label="${label}" title="${label}">`;
 const colors = (k, label, p = palette) =>
   `<div class="row"><label for="hex-${k}">${label}</label><div class="colorbox">${colour(k, label)}<input type="text" id="hex-${k}" aria-label="${label} HEX" value="${value(k)}" data-hex="${k}" maxlength="7" spellcheck="false"><select data-colors="${k}" aria-label="Paleta dla pola ${label}">${opts([['', 'Wybierz kolor'], ...p.map((c, i) => [c, (p === palette ? ['Biały', 'Czarny', 'Żółty', 'Czerwony', 'Błękitny', 'Fioletowy'] : ['Zielony', 'Niebieski', 'Czarny', 'Granatowy', 'Bordowy', 'Jasnoszary'])[i]])], '')}</select></div></div>`;
-const segments = (k, options, cls = 'seg') =>
-  `<div class="${cls}">${options.map(([id, label, desc]) => `<button class="${id === value(k) ? 'on' : ''}" data-prop="${k}" data-choice="${id}" title="${desc || label}" aria-label="${desc || label}" aria-pressed="${id === value(k)}">${label}</button>`).join('')}</div>`;
+const segments = (k, options, cls = 'seg', name = '') => {
+  const groupAttrs = name ? ` role="group" aria-label="${esc(name)}"` : '';
+  const buttons = options.map(([id, label, desc]) => {
+    const active = id === value(k);
+    const title = esc(desc || label);
+    return `<button class="${active ? 'on' : ''}" data-prop="${k}" data-choice="${id}" title="${title}" aria-label="${title}" aria-pressed="${active}">${label}</button>`;
+  });
+  return `<div class="${cls}"${groupAttrs}>${buttons.join('')}</div>`;
+};
+
+function alignmentButtons() {
+  return segments(
+    'align',
+    [
+      ['left', icon('AlignLeft'), 'Do lewej'],
+      ['center', icon('AlignCenter'), 'Wyśrodkowanie'],
+      ['right', icon('AlignRight'), 'Do prawej'],
+    ],
+    'seg alignment',
+    'Wyrównanie'
+  );
+}
+
+function motionButtons() {
+  const choices = [
+    ['still', 'Still', '@still'],
+    ['up', 'ArrowUp', '@upRoll'],
+    ['down', 'ArrowDown', '@downRoll'],
+    ['left', 'ArrowLeft', '@leftCrawl'],
+    ['right', 'ArrowRight', '@rightCrawl'],
+  ];
+  return segments(
+    'anim',
+    choices.map(([id, glyph, label]) => [id, icon(glyph) + label, label]),
+    'seg motionChoices',
+    'Ruch napisu'
+  );
+}
 
 function layerBar() {
   const l = layer();
@@ -87,14 +123,7 @@ function textPane() {
       'Pismo',
       `<div class="flex font"><label for="typeface">Krój</label><select id="typeface" aria-label="Krój pisma" data-bind="font">${opts(ff, l.font)}</select><button title="TTF, OTF, WOFF lub WOFF2" id="loadFont">Wczytaj font...</button></div>` +
         (missing.length ? sub(esc(msg('missingFont', { name: missing.join(', ') }))) : '') +
-        `<div class="row"><div class="flex">${sw('bold', 'Pogrubienie')}${sw('italic', 'Kursywa')}${sw('uppercase', 'Wersaliki')}</div><select aria-label="Wyrównanie" data-bind="align">${opts(
-          [
-            ['left', 'Do lewej'],
-            ['center', 'Wyśrodkowanie'],
-            ['right', 'Do prawej'],
-          ],
-          l.align
-        )}</select></div>` +
+        `<div class="row"><div class="flex">${sw('bold', 'Pogrubienie')}${sw('italic', 'Kursywa')}${sw('uppercase', 'Wersaliki')}</div>${alignmentButtons()}</div>` +
         slider('size', 'Wysokość', 8, 128, 'linii') +
         slider('width', 'Szerokość', 50, 170, '%') +
         slider('spacing', 'Odstępy', -8, 28, 'px') +
@@ -185,13 +214,7 @@ function motionPane() {
     ) +
     group(
       'Ruch napisu',
-      `<select aria-label="Ruch napisu" data-bind="anim">${opts(
-        Object.entries(motionNames).map(([v, n]) => [
-          v,
-          n + (v === 'still' ? '' : v === 'up' || v === 'down' ? ' · roll' : ' · crawl'),
-        ]),
-        l.anim
-      )}</select>` +
+      motionButtons() +
         (moving
           ? sub(
               `Napis przejdzie przez cały ekran w wyznaczonym czasie. ${horiz(l) ? 'Wiersze połączą się w jeden pasek.' : 'Każdy wiersz zajmie osobną linię.'}`

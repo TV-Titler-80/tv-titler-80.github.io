@@ -71,24 +71,20 @@ Real decks used several methods to record and transcode SECAM. The S-VHS profile
 
 ## Tape dropouts
 
-**Dropouts** controls minor faults that usually affect a single line. **Major tape dropouts** adds independent bursts. The model schedules one onset per interval of the selected length. A partial interval at the end can place an event outside the scene. Each burst lasts one to four frames, depending on the size and pattern.
+**Minor dropouts** controls brief faults that usually affect a single line. **Major tape dropouts** adds independent bursts. The model schedules one onset per interval of the selected length. A partial interval at the end can place an event outside the scene.
 
-- **VHS and S-VHS** produce clusters of irregular light and dark streaks. Some damaged lines reuse data from a previous scan.
-- **Betacam SP** at high compensation repeats mainly the luma of the last intact pair of rows. Vertical streaks cross a horizontal band. Reducing compensation allows more noisy lines to show through.
+- **VHS and S-VHS** produce clusters of irregular light and dark streaks lasting one to four output frames. Some damaged lines reuse data from a previous scan. Size and the saved pattern determine the duration.
+- **Betacam SP and SP copy** use a one-frame hold for about 95% of major events. The remaining events last two frames. The band shortens from the bottom in the second frame. **Dropout size** sets the height independently of duration. At the maximum setting, a band can cover about 125 lines of a 576-line image.
 
-### Why large Betacam SP faults mainly affect luma
+### How Betacam SP fills the gap
 
-Betacam SP records luma and colour-difference signals separately. The compensated dropouts illustrated by Song and colleagues show vertical edges of similar height with little vertical variation in luma. These observations informed the shape of the damaged band. The affected track and the response of the compensation circuit depend on the fault and the deck. The major dropout model represents a predominantly Y′ loss. Minor Betacam faults can affect luma and chroma independently.
+Betacam SP records luma and colour-difference signals separately. Song and colleagues illustrate both isolated and consecutive damaged frames, with strong vertical patterns in the affected area. The timing ratio above is a visual tuning choice for this simulator. Actual faults depend on the tape, the affected track and the deck.
 
-**Dropout softness** in [transport.js](scripts/transport.js) controls a nine-sample horizontal filter, the luma contribution from the other line of the pair and the taper at the top and bottom of the band. It also softens noise in uncompensated sections.
+The CPU and WebGL paths use the same event table from [transport.js](scripts/transport.js). At full tape strength and compensation, each column in the band takes its luma (Y′) from the last intact line immediately above the gap. Each row keeps its own colour differences, subject to RGB clipping. This produces vertical streaks over the underlying colour. The source line already includes the deck’s response, so the hold uses it directly without averaging adjacent lines or filtering it a second time.
 
-| Setting | Effect within the damaged band |
-| --- | --- |
-| 0% softness | Each row sharply repeats luma from the matching line parity. |
-| 55% softness | The other line contributes about 37% of the luma in the compensated part of a Betacam SP band. |
-| Full tape strength | The model retains 94.5% of the current row’s colour differences in compensated sections and 84% in noisy sections, before RGB clipping and subsequent filtering. |
+**Dropout softness** tapers the top and bottom edges of the band and filters noise on uncompensated lines. At 0% the edges are abrupt. Lowering **Dropout compensation** exposes more noisy lines. On VHS and S-VHS, softness also controls horizontal filtering and the contribution from the other line of a pair. Changes to softness leave event timing intact.
 
-These weights were chosen by eye. They are independent of any particular deck specification. Adjusting softness leaves the event schedule intact. Location and timing still depend on the saved pattern, interval, size, profile and system. Older projects without a softness setting open at 55%.
+Minor Betacam faults can affect luma and chroma independently. These use a separate path in [betacam.js](scripts/betacam.js).
 
 ## Analogue satellite reception
 

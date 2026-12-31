@@ -12,9 +12,9 @@ Press Play below the preview to watch the introduction. You’ll find more scene
 
 ## Titles and layers
 
-Click a title in the preview or select its name on the timeline. Open the **Text** tab to edit the wording and appearance of the title.
+Click a title in the preview or select its name on the timeline. Open **Text** to edit the title. The three alignment buttons beside **All caps** line up the text on the left, in the centre or on the right. To move the whole title, drag it in the preview.
 
-You can drag a still title anywhere in the frame. If the title rolls up or down, you can move it from side to side. If it scrolls horizontally, you can move it higher or lower in the frame.
+Under **Motion**, choose **Still** or one of the four directions. You can move a still title anywhere in the frame. Drag rolling credits left or right, or move a horizontal crawl up or down.
 
 Click the eye beside a layer name to hide that layer. Click it again to show it. This lets you compare the same frame with and without the title.
 
@@ -96,7 +96,7 @@ Colour fluctuations and bleed are easiest to see on bright reds. In SECAM, you c
 
 Enable **Major tape dropouts** and select **Go to dropout**. **Reshuffle** changes when and where the dropouts occur. If there are none in the scene, reduce **Mean interval** or extend the scene.
 
-On Betacam SP, dropout compensation fills gaps in the brightness signal using earlier scan lines. Set **Dropout softness** to 55% and gradually reduce compensation to see more noise in the damaged area.
+With **Betacam SP** or **SP copy**, most major dropouts last just one frame. At full **Dropout compensation**, the deck repeats the brightness of the last intact scan line across the damaged band. Each line keeps its own colour. Reduce compensation to reveal more noise. **Dropout softness** softens the noise and the top and bottom edges of the band.
 
 With TV reception enabled, you can also simulate weak analogue satellite reception. The sliders control how often short light and dark streaks appear and how pronounced they are.
 
@@ -415,7 +415,7 @@ The application code and documentation are available under the MIT licence. Luci
     "dropoutSoftness": "Dropout softness",
     "goToDropout": "Go to dropout",
     "reshuffle": "Reshuffle",
-    "atHighCompensationTheDeckMainly": "At high compensation settings, the deck fills the gap mainly with luma from earlier lines. Dropout softness affects only the damaged area.",
+    "atHighCompensationTheDeckMainly": "Most dropouts last one frame. The deck repeats the brightness of the line above the gap. Dropout softness affects the edges of the band and any noise inside it.",
     "shortBurstsOfLightAndDark": "Short bursts of light and dark streaks appear independently of minor dropouts.",
     "analogueSatellite": "Analogue satellite TV",
     "satelliteFmInterference": "Satellite interference (FM)",

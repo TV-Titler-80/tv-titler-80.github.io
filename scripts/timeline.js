@@ -79,6 +79,10 @@ function updateTimeline() {
   $('timeline').style.setProperty('--scrollbar', laneRoot.offsetWidth - laneRoot.clientWidth + 'px');
 }
 function selectTrack(i, goTo = false) {
+  // A pointer press can precede the focused control's final change event.
+  // Commit it while the inspector still belongs to the previous layer.
+  const field = document.activeElement;
+  if (panel.contains(field) && field.matches('textarea, input')) field.blur();
   S.active = i;
   lastMutation = '';
   if (!['text', 'motion', 'clip'].includes(mode)) mode = 'text';

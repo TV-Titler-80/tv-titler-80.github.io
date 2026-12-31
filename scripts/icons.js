@@ -70,4 +70,13 @@ const artwork = {
   CassetteTape:
     '<rect width="20" height="16" x="2" y="4" rx="2" /><circle cx="8" cy="10" r="2" /><path d="M8 12h8" /><circle cx="16" cy="10" r="2" /><path d="m6 20 .7-2.9A1.4 1.4 0 0 1 8.1 16h7.8a1.4 1.4 0 0 1 1.4 1l.7 3" />',
   Library: '<path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" />',
+  // Original TV Titler pictograms on the same 24-unit grid.
+  AlignLeft: '<path d="M3 4.5h18M3 9.5h11M3 14.5h18M3 19.5h13"/>',
+  AlignCenter: '<path d="M3 4.5h18M6.5 9.5h11M3 14.5h18M5.5 19.5h13"/>',
+  AlignRight: '<path d="M3 4.5h18M10 9.5h11M3 14.5h18M8 19.5h13"/>',
+  Still: '<rect x="5" y="5" width="14" height="14" rx="1"/>',
+  ArrowUp: '<path d="M12 21V3M5 10l7-7 7 7"/>',
+  ArrowDown: '<path d="M12 3v18M5 14l7 7 7-7"/>',
+  ArrowLeft: '<path d="M21 12H3M10 5l-7 7 7 7"/>',
+  ArrowRight: '<path d="M3 12h18M14 5l7 7-7 7"/>',
 };

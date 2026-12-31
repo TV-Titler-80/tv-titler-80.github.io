@@ -66,6 +66,58 @@ def desktop(browser, problems):
     page.close()
 
 
+def layer_edits(browser, problems):
+    key = 'pal_late-1980s-cg_vhs'
+    page = open_editor(browser, problems, ENTRY + '?project=' + key,
+                       viewport={'width': 1360, 'height': 960})
+    original = [layer['text'] for layer in sample(key)['items']]
+
+    def pick(index):
+        # A real pointer press on the title must commit the old field first.
+        xy = page.evaluate('''i => {
+            const r = bounds[i], box = out.getBoundingClientRect();
+            return {x: (r.x + r.w / 2) * box.width / 720,
+                    y: (r.y + r.h / 2) * box.height / spec().h};
+        }''', index)
+        page.locator('#output').click(position=xy)
+        assert page.evaluate('S.active') == index
+
+    pick(0)
+    text = page.locator('textarea[data-bind="text"]')
+    text.fill('First title')
+    pick(1)
+    assert text.input_value() == original[1]
+    assert page.evaluate('S.items.map(l => l.text)') == ['First title', original[1]]
+    page.click('#undo')
+    assert page.evaluate('S.items.map(l => l.text)') == original
+    page.click('#redo')
+    text.fill('Second title')
+    page.click('.lane[data-index="0"] .clip')
+    assert text.input_value() == 'First title'
+    assert page.evaluate('S.items.map(l => l.text)') == ['First title', 'Second title']
+
+    for locale in ['en', 'pl']:
+        page.select_option('#language', locale)
+        for tab, prop, choices in [('text', 'align', ['left', 'right', 'center']),
+                                   ('motion', 'anim', ['up', 'down', 'left', 'right', 'still'])]:
+            page.click(f'[data-tab="{tab}"]')
+            buttons = page.locator(f'[data-prop="{prop}"]')
+            assert buttons.count() == len(choices)
+            for value in choices:
+                button = page.locator(f'[data-prop="{prop}"][data-choice="{value}"]')
+                label = button.get_attribute('aria-label')
+                assert label and not label.startswith('@') and button.locator('svg').count() == 1
+                assert button.get_attribute('title') == label
+                if prop == 'anim':
+                    assert button.inner_text() == label
+                button.click()
+                assert page.evaluate('key => layer()[key]', prop) == value
+                assert button.get_attribute('aria-pressed') == 'true'
+                assert page.locator(f'[data-prop="{prop}"][aria-pressed="true"]').count() == 1
+    assert page.evaluate('S.items[1].anim') == 'left'
+    page.close()
+
+
 def mobile(browser, problems):
     url = ENTRY + '?project=various-alphabets&lang=pl'
     page = open_editor(browser, problems, url, is_mobile=True, has_touch=True,
@@ -94,6 +146,7 @@ if __name__ == '__main__':
                                  args=['--disable-gpu', '--disable-webgl'])
         try:
             desktop(app, errors)
+            layer_edits(app, errors)
             mobile(app, errors)
         finally:
             app.close()

@@ -4,7 +4,7 @@
 
 **TV Titler 80** is a free, browser-based television character generator and analogue video simulator. Create 4:3 broadcast titles, rolling credits, crawls and lower thirds in the style of the 1980s and 1990s. Try VHS, S-VHS and Betacam SP effects in PAL, SECAM or NTSC. Your footage stays on your device.
 
-[Quick start](#run-it) · [Typefaces](FONTS.md) · [Signal model](SIGNAL.md) · [Translation](TRANSLATING.md) · [Contributing](CONTRIBUTING.md) · [Publishing](PUBLISHING.md) · [Credits](CREDITS.md) · [MIT licence](LICENSE)
+[Quick start](#run-it) · [Release notes](CHANGELOG.md) · [Typefaces](FONTS.md) · [Signal model](SIGNAL.md) · [Translation](TRANSLATING.md) · [Contributing](CONTRIBUTING.md) · [Publishing](PUBLISHING.md) · [Credits](CREDITS.md) · [MIT licence](LICENSE)
 
 | Late 1970s · SECAM | Early 1980s · NTSC | Mid-1990s · PAL |
 | --- | --- | --- |
@@ -49,8 +49,8 @@ The [opening roll](projects/about-roll.json) is paused where you can read the fi
 ## Editing
 
 1. **Choose a starting point.** A sample project replaces the whole scene. The seven templates below the timeline replace the titles and timing while keeping the background and signal settings. You can undo either action.
-2. **Edit a title.** Select a layer in the picture or on the timeline and change its content under **Text**. Drag the title in the preview or choose one of the nine position buttons. Moving titles can be repositioned across their direction of travel.
-3. **Set the timing.** Drag the middle of a timeline bar to move it, either edge to trim it or the grip beside its name to reorder layers. Use **Motion** for precise times and fades.
+2. **Edit a title.** Select a layer in the picture or on the timeline and change its content under **Text**. Use the three buttons beside **All caps** to align the lines. Drag the title in the preview or choose one of the nine position buttons. Moving titles can be repositioned across their direction of travel.
+3. **Set the timing.** Drag the middle of a timeline bar to move it, either edge to trim it or the grip beside its name to reorder layers. Under **Motion**, choose **Still** or a direction, then set the timing and fades.
 4. **Crop the lettering.** The **Crop** window clips the letters, shadows and outlines. You can choose whether to clip the backing as well. Safe areas and other guides appear only in the editor.
 5. **Choose a background.** Under **Background → Your file**, load an image or video. MP4 with H.264 is a useful starting point. Playback depends on your browser. The **Chroma key** controls provide solid green and blue backgrounds.
 
@@ -97,7 +97,7 @@ These RGB patterns support visual checks. The [colour bar notes](SIGNAL.md#colou
 | Softer VHS picture | **Playback blur** | Use 32% for VHS SP, 52% for worn tape or 0% for S-VHS. The horizontal filter also softens tape noise. |
 | Head switching | **Head switching at the bottom** | Try 100% strength and 9 lines from the bottom. Raising the distance moves the band upwards. The distance scales to 480 lines in NTSC. |
 | Short colour streaks | **SECAM colour trails** | Choose 50 Hz and SECAM. Compare 34% on VHS SP with 17% on S-VHS at the yellow-to-cyan transition. |
-| Major dropouts | **Major tape dropouts** | Try an 8 s mean interval, 48% size and 55% softness. On Betacam SP, high compensation repeats luma from earlier lines. The effect can be subtle on a flat background. |
+| Major dropouts | **Major tape dropouts** | Try an 8 s mean interval, 48% size and 55% softness. On Betacam SP and SP copy, most major dropouts last one frame. High compensation repeats the luma of the line above the gap. Try a detailed photograph to see the vertical streaks. |
 | Weak satellite reception | **TV reception → Analogue satellite → Satellite FM interference** | Start at 35% density and 82% strength. Increase density to 60–70% to see more short white and black streaks. With tape, enable TV reception first. |
 
 The introduction uses both major tape dropouts and satellite interference. You can disable them independently. **Dropouts** controls smaller faults. **Go to dropout** pauses at the start of the next major burst and wraps to the first one. In a short scene, try a shorter mean interval. **Reshuffle** changes event times and positions. The project saves this pattern.

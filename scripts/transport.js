@@ -24,8 +24,8 @@ function lossKernel() {
   const sp = S.tapeKind === 'sp';
   const k = new Float32Array(8);
   k.set(gaussianWeights(0.39 + 2.35 * soft, Math.min(1, soft * 4)));
-  k[5] = (sp ? 0.41 : 0.26) * Math.min(1, soft * 1.65);
-  k[6] = sp ? 0.055 : 0.18;
+  k[5] = sp ? 0 : 0.26 * Math.min(1, soft * 1.65);
+  k[6] = sp ? 0 : 0.18;
   k[7] = sp ? 0.16 : 0.32;
   return k;
 }
@@ -67,7 +67,7 @@ function nextLoss(f) {
 
 // A span occupies four floats: first x, length, source row or fault code,
 // signed mix. -1 = satellite click, -2 = RF noise. Positive values
-// identify the first row of the last intact pair, above any damaged line.
+// identify the last intact line (SP) or the first row of a good pair (VHS).
 const faultRows = new Float32Array(576 * 6 * 4);
 function beginFaults(slots, h) {
   const data = faultRows.subarray(0, slots * h * 4);
@@ -83,27 +83,32 @@ function lossPlan(f, h) {
   const sp = S.tapeKind === 'sp';
   const rand = (seed, row = 0) => randomUnit(index, row, start + S.lossSeed, seed);
   const size = S.lossSize * 0.01;
-  const duration = 1 + Math.floor(size * 1.5 + rand(31) * 1.6);
+  // An SP fault usually lasts a single output frame, regardless of its height.
+  const duration = sp ? (rand(31) < 0.95 ? 1 : 2) : 1 + Math.floor(size * 1.5 + rand(31) * 1.6);
   if (age >= duration) return null;
   const fade = 1 - age / (duration + 1);
   const strength = S.tapeLevel * 0.01;
-  const height = Math.round(
-    ((sp ? 6 + 62 * size : 5 + 41 * size) * (0.66 + rand(32) * 0.65) * fade * h) / 576
-  );
-  const top = 4 + Math.floor(rand(33) * (h - height - 12) + age * 1.8);
+  // Keep the original height up to 50%. The upper half of the SP control
+  // allows taller bands. A second frame recovers from the bottom.
+  const scale = sp ? 6 + 62 * size + 28 * Math.max(0, 2 * size - 1) ** 2 : 5 + 41 * size;
+  const extent = scale * (0.66 + rand(32) * 0.65);
+  const height = Math.round((extent * fade * h) / 576);
+  const initialHeight = sp ? Math.round((extent * h) / 576) : height;
+  const top = 4 + Math.floor(rand(33) * (h - initialHeight - 12) + (sp ? 0 : age * 1.8));
   const plan = beginFaults(1, h);
+  plan.singleLine = sp;
   plan.kernel = lossKernel();
+  const src = top - (sp ? 1 : 2);
+  // High compensation gives a continuous hold. Lower settings reveal RF noise.
+  const coverage = 1 - (1 - S.spDoc * 0.01) ** 2;
   const center = 105 + rand(34) * 510,
     drift = (rand(35) - 0.5) * 17;
   for (let n = 0; n < height; n++) {
     const y = top + n;
-    // Hold the most recent good pair of field lines across an SP dropout.
-    // Defects are most visible where image content changes between rows.
-    const src = top - 2;
     const edge = Math.max(0, 1 - Math.min(n, height - 1 - n) / 2.5);
     const amplitude = strength * (1 - S.lossSoft * 0.008 * edge);
     if (sp) {
-      const concealed = rand(36, n) < S.spDoc * 0.01;
+      const concealed = rand(36, n) < coverage;
       plan.data.set(
         [0, 720, concealed ? src : -2, amplitude * (concealed ? 1 : 0.49 + 0.32 * rand(37, n))],
         y * 4
@@ -157,8 +162,7 @@ function satellitePlan(f, h) {
   return hits ? plan : null;
 }
 
-// Read Y' from the two intact rows just once per event. Both parities
-// are filtered horizontally before either is used for concealment.
+// Domestic tape only. Filter the two intact rows once per event.
 const heldLuma = new Float32Array(1440);
 function holdPair(a, top, k) {
   for (let row = 0; row < 2; row++) {
@@ -175,7 +179,7 @@ function holdPair(a, top, k) {
 
 function applyFaults({ data: a, height: h }, plan, f) {
   if (!plan) return;
-  const { slots, data: rows, kernel: k } = plan;
+  const { slots, data: rows, kernel: k, singleLine } = plan;
   let held = -1;
   for (let y = 0; y < h; y++) {
     for (let j = 0; j < slots; j++) {
@@ -185,7 +189,7 @@ function applyFaults({ data: a, height: h }, plan, f) {
         source = rows[i + 2],
         gain = rows[i + 3];
       if (!length) break;
-      if (source >= 0 && held !== source) {
+      if (source >= 0 && !singleLine && held !== source) {
         holdPair(a, source, k);
         held = source;
       }
@@ -206,6 +210,11 @@ function applyFaults({ data: a, height: h }, plan, f) {
           let noise = 0;
           for (let d = -4; d <= 4; d++) noise += k[Math.abs(d)] * grainAt(clamp(x + t + d, 0, 719), y, f, 49);
           level = (gain > 0 ? 188 : 54) + noise * 96;
+        } else if (singleLine) {
+          // SP holds the already processed Y' line. Keep each row's own
+          // colour differences and avoid a second horizontal low-pass.
+          const s = (source * 720 + x + t) * 4;
+          level = 0.299 * a[s] + 0.587 * a[s + 1] + 0.114 * a[s + 2];
         } else {
           const same = heldLuma[parity + x + t];
           level = same + (heldLuma[720 - parity + x + t] - same) * k[5];

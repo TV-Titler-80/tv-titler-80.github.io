@@ -152,6 +152,7 @@ def test(d):
         G.glTexImage2D(0x0DE1, 0, 0x8814, slots, h, 0, 0x1908, 0x1406, Str(data))
         setup("faultsPass", target, previous)
         ui("slots", slots)
+        ui("singleLine", int(name == "loss" and s["tapeKind"] == "sp"))
         G.glUniform1fv(loc("lossWeights"), 8, (F * 8)(*d["lossWeights"]))
         run()
         return target
