@@ -136,7 +136,7 @@ Pobraną wersję możesz uruchomić bez dostępu do internetu. Gdy korzystasz z 
 `,
 
   credits: `
-Autorem pomysłu na TV Titler 80 jest **hsieminski**. Zaprojektował interfejs, dobrał materiały porównawcze, przygotował przykładowe projekty i oceniał wygląd napisów oraz efekty wideo.
+Autorem pomysłu na TV Titler 80 jest **Hubert Siemiński**. Zaprojektował interfejs, dobrał materiały porównawcze, przygotował przykładowe projekty i oceniał wygląd napisów oraz efekty wideo.
 
 W pracach nad programem wykorzystano **ChatGPT (OpenAI)** i narzędzia Codex. Pomogły w analizie źródeł, pisaniu kodu edytora i filtrów obrazu, testowaniu programu oraz przygotowaniu tłumaczeń i dokumentacji. Sam edytor działa bez usług AI.
 

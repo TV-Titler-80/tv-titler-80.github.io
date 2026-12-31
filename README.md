@@ -1,6 +1,6 @@
 # ![TV Titler 80](branding/github-header.svg)
 
-**[Open TV Titler 80](https://hsieminski.github.io/tv-titler-80/)** · [Polish interface](https://hsieminski.github.io/tv-titler-80/?lang=pl) · [Download offline ZIP](https://github.com/hsieminski/tv-titler-80/archive/refs/heads/main.zip)
+**[Open TV Titler 80](https://tv-titler-80.github.io/)** · [Polish interface](https://tv-titler-80.github.io/?lang=pl) · [Download offline ZIP](https://github.com/tv-titler-80/tv-titler-80.github.io/archive/refs/heads/main.zip)
 
 **TV Titler 80** is a free, browser-based television character generator and analogue video simulator. Create 4:3 broadcast titles, rolling credits, crawls and lower thirds in the style of the 1980s and 1990s. Try VHS, S-VHS and Betacam SP effects in PAL, SECAM or NTSC. Your footage stays on your device.
 
@@ -24,9 +24,9 @@ These [examples](examples/) were made with TV Titler 80. The dates describe the 
 
 ## Run it
 
-**Online.** [Open the editor](https://hsieminski.github.io/tv-titler-80/) and press Play below the preview. To try the effects straight away, open the [SECAM VHS sample](https://hsieminski.github.io/tv-titler-80/?project=secam_early-1980s-cg_vhs). Hide the title layers to use the signal effects on their own.
+**Online.** [Open the editor](https://tv-titler-80.github.io/) and press Play below the preview. To try the effects straight away, open the [SECAM VHS sample](https://tv-titler-80.github.io/?project=secam_early-1980s-cg_vhs). Hide the title layers to use the signal effects on their own.
 
-**Offline.** [Download the current version](https://github.com/hsieminski/tv-titler-80/archive/refs/heads/main.zip), extract the entire folder and open `index.html` in a recent browser. Chrome or Edge on a desktop is a good starting point. No installation, local server or build step is required.
+**Offline.** [Download the current version](https://github.com/tv-titler-80/tv-titler-80.github.io/archive/refs/heads/main.zip), extract the entire folder and open `index.html` in a recent browser. Chrome or Edge on a desktop is a good starting point. No installation, local server or build step is required.
 
 Choose **Project → Sample projects** to load a different scene or **Project → Restore introduction...** to return to the opening roll. Use a phone to try a scene or check a short preview. A larger screen is useful for timeline work. Export speed, available encoders and memory limits depend on your device.
 
@@ -162,6 +162,6 @@ After changing a sample JPEG, update its credit and run `node tools/prepare-imag
 
 The editor processes files on your device. It uses no application cookies, analytics, accounts, remote fonts or media uploads. Following a reference link opens the linked site. [GitHub Pages logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). You can use the downloaded version without a network connection.
 
-**hsieminski** designed the project, prepared the sample scenes and reviewed the output. **ChatGPT (OpenAI), with Codex**, helped research, implement and test the editor and write its documentation. No AI service runs in the editor.
+**Hubert Siemiński** designed the project, prepared the sample scenes and reviewed the output. **ChatGPT (OpenAI), with Codex**, helped research, implement and test the editor and write its documentation. No AI service runs in the editor.
 
 The [MIT licence](LICENSE) covers the project code and documentation and permits commercial use. See [credits and material sources](CREDITS.md), [type recommendations](FONTS.md) and [third-party notices](licenses/) for the bundled assets.

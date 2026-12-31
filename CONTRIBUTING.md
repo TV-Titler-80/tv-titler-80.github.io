@@ -5,7 +5,7 @@ Thanks for helping people make period broadcast titles. Language packs, reproduc
 ## Working with the maintainer
 
 1. Check open issues before starting. For new filters, changes to project files or major UI work, discuss the proposal first.
-2. Fork the repository, create a branch and keep each pull request focused on one change. The maintainer `@hsieminski` reviews contributions and decides what goes into the main branch. A passing test run does not merge a change.
+2. Fork the repository, create a branch and keep each pull request focused on one change. The project maintainer, Hubert Siemiński, reviews contributions and decides what goes into the main branch. A passing test run does not merge a change.
 3. Describe what changed and how you tested it. If you used generated code or art, mention what was generated and what you checked. Provide sources and reuse terms for any new material.
 4. Only contribute work you may distribute. By submitting original code, translations, documentation or project data, you agree to make them available under the project's [MIT licence](LICENSE). Keep third-party notices with their assets.
 

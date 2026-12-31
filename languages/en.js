@@ -136,7 +136,7 @@ The downloaded version runs offline. If you use the version on GitHub Pages, you
 `,
 
   credits: `
-**hsieminski** conceived TV Titler 80, directed the interface design, selected reference material, created the sample projects and reviewed the appearance of the titles and video effects.
+**Hubert Siemiński** conceived TV Titler 80, directed the interface design, selected reference material, created the sample projects and reviewed the appearance of the titles and video effects.
 
 **ChatGPT (OpenAI)** and the Codex tools helped with research, writing the editor and its video filters, testing, translation and documentation. The editor runs without any AI services.
 
