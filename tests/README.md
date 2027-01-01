@@ -21,7 +21,7 @@ node tests/release.cjs
 node tests/signal.cjs
 ```
 
-The preparation check detects stale project mirrors. The release test checks the six bundled projects, their names and layers, language registration, placeholder parity, English fallback and data isolation. The main offline test covers local assets, exact JPEG mirrors, EBU and SMPTE geometry and level checks, common storage and network calls, side border widths, softness, curvature, bypass, project migration, invalid inputs, templates, timing and zero-strength bypass. The signal test isolates SECAM line memory, channel noise, red trails, neutral grey, phase and gain changes, Betacam isolation and the location of the optional edge tint. It also checks playback blur with a grey noise field, switching position, colour trails on a yellow/cyan step, dropout timing, preservation of local chroma, the reduction of alternating luma and noise inside the band, FM impulse density and receiver bypass. The offline test also saves and reopens three scenes in memory. It checks that the first dropout still falls on frame 90 for the VHS settings and frame 108 for Betacam SP.
+The preparation check detects stale project mirrors. The release test checks the seven bundled projects, their names and layers, language registration, placeholder parity, English fallback and data isolation. The main offline test covers local assets, exact JPEG mirrors, EBU and SMPTE geometry and level checks, common storage and network calls, side border widths, softness, curvature, bypass, project migration, invalid inputs, templates, timing and zero-strength bypass. The signal test isolates SECAM line memory, channel noise, red trails, neutral grey, phase and gain changes, Betacam isolation and the location of the optional edge tint. It also checks playback blur with a grey noise field, switching position, colour trails on a yellow/cyan step, dropout timing, preservation of local chroma, the reduction of alternating luma and noise inside the band, FM impulse density and receiver bypass. The offline test also saves and reopens three scenes in memory. It checks that the first dropout still falls on frame 90 for the VHS settings and frame 108 for Betacam SP.
 
 ## Optional browser check
 
@@ -33,7 +33,7 @@ python3 -m playwright install chromium
 python3 tests/browser.py
 ~~~
 
-If you already have a compatible Chromium executable, you can set `CHROMIUM_PATH` to its absolute path. This optional test runs offline, with WebGL disabled. It exercises the introduction, language changes with unsaved edits, sample projects, switching layers with an active text edit, alignment and motion buttons in both languages, undo and redo, templates, the export menu and touch layouts at 320, 390 and 768 CSS pixels. Touch emulation cannot predict performance on a specific phone.
+If you already have a compatible Chromium executable, you can set `CHROMIUM_PATH` to its absolute path. This optional test runs offline, with WebGL disabled. It exercises the introduction, language changes with unsaved edits, sample projects, both Plansza ’77 faces, a byte comparison of Motion JPEG frame encoding against the original Blob path, switching layers with an active text edit, alignment and motion buttons in both languages, undo and redo, templates, the export menu and touch layouts at 320, 390 and 768 CSS pixels. Touch emulation cannot predict performance on a specific phone.
 
 ## Reproducing the shader comparison
 
@@ -64,11 +64,13 @@ python3 tests/video.py --frames 1 --alpha title.png
 
 The release check decoded five-frame PAL/H.264, PAL/VP8, SECAM/VP9, NTSC/Motion JPEG, NTSC 59.94/H.264 and PAL/MOV-PNG alpha exports. It also imported an MP4 with all title layers hidden, applied tape and TV filters, and decoded the resulting Motion JPEG movie. Still PNGs were checked with and without transparency. These are short functional checks. Long renders depend on encoder support and memory available on the target machine.
 
+To check Motion JPEG scheduling, open **Dziennik PL** in the foreground. Export all 500 frames without moving the pointer. Repeat while moving it and compare elapsed times on the same device. Keep the tab visible in both runs. Use `python3 tests/video.py --frames 500 --rate 50 Dziennik-PL-SECAM.mov` to check the file. Compare the output with a short export using the fallback path and verify that cancellation returns to the original frame.
+
 ## Manual checks after UI changes
 
-- Extract the folder, disconnect from the network and open the main entry. All three provided photographs and the seven main font families should work without an HTTP server.
+- Extract the folder, disconnect from the network and open the main entry. All three provided photographs and all bundled fonts, including both Plansza ’77 variants, should work without an HTTP server.
 - Choose **Background → Sample images → Colour bars** and hide the titles. Select Clean and disable Side borders. In both 50 Hz systems check eight 96-pixel-wide bars on the 768-pixel PNG. In both NTSC modes check rows 320 and 360 and PLUGE. At y = 400, x = 472, 503 and 534 should read 9, 19 and 29 respectively in all RGB channels. Restore the photo, reselect the pattern, save and reopen the project.
-- Start in English on the opening roll. Switch to Polish and back with an unsaved change. Check that the selected layer, frame, text, settings and custom names are unchanged. Open each of the five samples. Restore the introduction from the Project menu. Check undo, redo, moving and trimming a clip, reordering layers and clipping the shadow.
+- Start in English on the opening roll. Switch to Polish and back with an unsaved change. Check that the selected layer, frame, text, settings and custom names are unchanged. Open each of the six samples. Restore the introduction from the Project menu. Check undo, redo, moving and trimming a clip, reordering layers and clipping the shadow.
 - In Signal, choose SECAM, switch to 60 Hz and choose NTSC 59.94. Switch back to 50 Hz. The editor should remember SECAM. Check the same behaviour after saving and reopening a project.
 - Compare a paused frame with acceleration on and off. Check the engine in the status bar. Export uses the CPU reference filters in either case.
 - Turn on colour instability and edge tint in SECAM/VHS and switch to Betacam SP. Both controls should disappear. Switch to PAL/VHS and check that edge tint is absent. Restore SECAM/VHS to check the stored settings.

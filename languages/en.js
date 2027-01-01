@@ -44,6 +44,8 @@ Height is the number of scan lines a capital H occupies. Line spacing is the dis
 
 For a name in the lower third of the picture, try Inter Bold at 30 lines with a 1 px outline and a solid shadow offset by 4 px. Source Serif 4 works well for closing credits.
 
+To compare the two versions of Plansza ’77, open **Project → Sample projects → Dziennik PL**. The greeting and the ticker both use **Plansza ’77 Raster**. Select either layer and switch to **Plansza ’77 Regular** under **Text**. Both versions work offline.
+
 Choose **Text → Load font** to use a TTF, OTF, WOFF or WOFF2 file. If you load a bold typeface, leave **Bold** off. The browser may use another typeface for missing characters. The editor does not support right-to-left text layout.
 
 Under **Signal → Character raster**, you can adjust edge smoothing and letter spacing. If thin horizontal lines flicker, try increasing the vertical filter setting.
@@ -136,7 +138,7 @@ The downloaded version runs offline. If you use the version on GitHub Pages, you
 `,
 
   credits: `
-**Hubert Siemiński** conceived TV Titler 80, directed the interface design, selected reference material, created the sample projects and reviewed the appearance of the titles and video effects.
+**Hubert Siemiński** conceived TV Titler 80, directed the interface design, selected reference material, created the sample projects and reviewed the appearance of the titles and video effects. He also designed **Plansza ’77**, included in Regular and Raster versions.
 
 **ChatGPT (OpenAI)** and the Codex tools helped with research, writing the editor and its video filters, testing, translation and documentation. The editor runs without any AI services.
 

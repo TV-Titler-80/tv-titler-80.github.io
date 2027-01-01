@@ -150,6 +150,6 @@ for (const id of ['help', 'privacy']) {
   $(id).onclick = (e) => {
     e.preventDefault();
     pause();
-    modal(id === 'help' ? 'TV Titler 80 · 1.0.0' : msg('privacyAndLicences'), helpContent(id === 'privacy'));
+    modal(id === 'help' ? 'TV Titler 80 · 1.1.0' : msg('privacyAndLicences'), helpContent(id === 'privacy'));
   };
 }

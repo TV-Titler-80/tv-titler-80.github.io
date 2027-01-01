@@ -18,11 +18,14 @@ const code = ['scripts/model.js', 'compat/projects.js', 'scripts/labels.js', 'sc
   .join('\n');
 const api = new Function(
   code +
-    '\nreturn {bundledProjects,readState,lang,languages,labelIds,t,msg,registerLanguage,select:code=>lang=code};'
+    '\nreturn {bundledProjects,readState,fonts,lang,languages,labelIds,t,msg,registerLanguage,select:code=>lang=code};'
 )();
 const { readState, bundledProjects, languages, labelIds } = api;
 assert.equal(api.lang, 'en');
 const baseline = languages.get('en').strings;
+const intro = html.match(/<span class="intro">([^<]+)<\/span>/)[1];
+assert.equal(intro, baseline.aTelevisionTitlerInspiredByThe);
+assert.equal(labelIds[intro], 'aTelevisionTitlerInspiredByThe');
 const keys = Object.keys(baseline).sort();
 assert(languages.has('pl'));
 const slots = (v) => (v.match(/\{\w+\}/g) || []).sort();
@@ -74,6 +77,8 @@ for (const id of ids) {
   assert.deepEqual(scene, input.titler, id + ' changed during load');
   assert(scene.name && !/projekt bez nazwy|untitled/i.test(scene.name));
   for (const layer of scene.items) {
+    assert(api.fonts.includes(layer.font), id + ' requires ' + layer.font);
+    if (layer.roles) assert(api.fonts.includes(layer.roleFont), id + ' requires ' + layer.roleFont);
     assert(layer.renamed && layer.name.trim() && !/^(?:warstwa|layer)\s*\d*$/i.test(layer.name), id);
   }
   scene.items[0].text = 'edited';

@@ -66,6 +66,36 @@ def desktop(browser, problems):
     page.close()
 
 
+def plansza(browser, problems):
+    page = open_editor(browser, problems, ENTRY + '?project=dziennik-pl&lang=pl')
+    assert page.evaluate('S') == sample('dziennik-pl')
+    assert page.evaluate('locals.size === 0 && layerFilesMissing().length === 0')
+    assert page.evaluate("S.items.every(l => l.font === 'Plansza77Raster-Regular')")
+    assert page.locator('#typeface option:checked').inner_text() == 'Plansza ’77 Raster'
+    for locale in ['pl', 'en']:
+        page.select_option('#language', locale)
+        assert page.locator('.intro').inner_text() == page.evaluate("msg('aTelevisionTitlerInspiredByThe')")
+    page.select_option('#typeface', label='Plansza ’77 Regular')
+    assert page.evaluate("layer().font === 'Plansza77-Regular'")
+    page.check('[data-check="roles"]')
+    page.select_option('#sel-roleFont', label='Plansza ’77 Raster')
+    assert page.evaluate("layer().roleFont === 'Plansza77Raster-Regular'")
+    for name in ['Plansza77-Regular', 'Plansza77Raster-Regular']:
+        assert page.evaluate("""async id => {
+            const faces = await document.fonts.load('400 24px "' + id + '"', 'ŁąźH');
+            return faces.length === 1 && faces[0].status === 'loaded';
+        }""", name)
+    # Compare one SD frame through both encoders on this Chromium build.
+    assert page.evaluate("""async () => {
+        const image = draw(250, false, true);
+        const jpeg = await movFrame(image, 'image/jpeg');
+        const blob = await asBlob(image, 'image/jpeg');
+        const reference = new Uint8Array(await blob.arrayBuffer());
+        return jpeg.length === reference.length && jpeg.every((v, i) => v === reference[i]);
+    }""")
+    page.close()
+
+
 def layer_edits(browser, problems):
     key = 'pal_late-1980s-cg_vhs'
     page = open_editor(browser, problems, ENTRY + '?project=' + key,
@@ -146,6 +176,7 @@ if __name__ == '__main__':
                                  args=['--disable-gpu', '--disable-webgl'])
         try:
             desktop(app, errors)
+            plansza(app, errors)
             layer_edits(app, errors)
             mobile(app, errors)
         finally:

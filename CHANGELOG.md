@@ -1,5 +1,12 @@
 # TV Titler 80 release notes
 
+## 1.1.0
+
+- Added **Plansza ’77 Regular** and **Plansza ’77 Raster** by Hubert Siemiński. Both are bundled for offline use. Projects saved with the original TTF filenames open without relinking.
+- Added [Dziennik PL](https://tv-titler-80.github.io/?project=dziennik-pl), a ten-second SECAM/VHS scene with a Polish New Year greeting and a scrolling ticker.
+- The English header now reads “Broadcast title generator and analogue TV simulator” during startup and with JavaScript disabled.
+- Motion JPEG export can now encode each SD frame without waiting for browser idle time. Browsers without native Base64 decoding into byte arrays keep the previous export path. JPEG quality, frame timing and the other export formats are unchanged.
+
 ## 1.0.0
 
 First stable release. Projects saved with 1.0.0 Beta 1 open in the same format.

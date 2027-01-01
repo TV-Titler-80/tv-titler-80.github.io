@@ -228,10 +228,23 @@ async function available(sz) {
   return supported;
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-function asBlob(c, mime = 'image/png', quality = 0.96) {
+const jpegQuality = 0.96;
+function asBlob(c, mime = 'image/png', quality = jpegQuality) {
   return new Promise((ok, fail) =>
     c.toBlob((blob) => (blob ? ok(blob) : fail(Error('Nie udało się utworzyć obrazu.'))), mime, quality)
   );
+}
+// Chromium may defer toBlob() until idle. Encode one SD JPEG immediately
+// and yield in the progress loop. Keep only the compressed bytes per frame.
+async function movFrame(picture, mime) {
+  if (mime === 'image/jpeg' && typeof Uint8Array.fromBase64 === 'function') {
+    const prefix = 'data:image/jpeg;base64,';
+    const url = picture.toDataURL(mime, jpegQuality);
+    if (url.startsWith(prefix)) return Uint8Array.fromBase64(url.slice(prefix.length));
+  }
+  // Existing path for transparent PNG tracks and older browsers.
+  const blob = await asBlob(picture, mime);
+  return new Uint8Array(await blob.arrayBuffer());
 }
 async function accurateSeek(video, t) {
   const to = secondsFor(video, t);
@@ -302,9 +315,9 @@ async function encodeFilm(fmt, progressFn, job, n = count()) {
         }
         if (encoder.encodeQueueSize > 8) await encoder.flush();
       } else {
-        const blob = await asBlob(picture, fmt === 'png' ? 'image/png' : 'image/jpeg');
-        track.frames.push(new Uint8Array(await blob.arrayBuffer()));
-        used += blob.size;
+        const data = await movFrame(picture, fmt === 'png' ? 'image/png' : 'image/jpeg');
+        track.frames.push(data);
+        used += data.byteLength;
       }
       if (performance.now() - last > 80 || i === n - 1) {
         progressFn(i + 1, n, used);

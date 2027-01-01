@@ -82,3 +82,15 @@
   font-display: swap;
   src: url('../fonts/Kalam_700Bold.woff2') format('woff2');
 }
+@font-face {
+  font-family: 'Plansza77-Regular';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/Plansza77-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plansza77Raster-Regular';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/Plansza77Raster-Regular.woff2') format('woff2');
+}

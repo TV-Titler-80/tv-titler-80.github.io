@@ -17,7 +17,16 @@ function centredBlanking(system) {
   const side = system.startsWith('ntsc') ? 6 : 9;
   return { blankLeft: side, blankRight: side, blankSoft: 2, blankBow: false };
 }
-const fonts = ['Inter', 'Source Serif 4', 'Oswald', 'Barlow Condensed', 'Source Code Pro', 'Outfit', 'Kalam'];
+// Use the original filenames (without extensions) as IDs so projects made
+// with local TTFs also open with the bundled WOFF2 faces.
+const singleWeightFonts = new Map([
+  ['Plansza77-Regular', 'Plansza ’77 Regular'],
+  ['Plansza77Raster-Regular', 'Plansza ’77 Raster'],
+]);
+const fonts = [
+  'Inter', 'Source Serif 4', 'Oswald', 'Barlow Condensed', 'Source Code Pro', 'Outfit', 'Kalam',
+  ...singleWeightFonts.keys(),
+];
 const presets = [
   'Czołówka',
   'Podpis',

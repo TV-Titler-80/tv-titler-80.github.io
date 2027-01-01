@@ -351,7 +351,7 @@ const labelIds = {
   "TV (SAT)": "tvSat",
   "NTSC 59,94 fps": "ntsc5994Fps2",
   "NTSC 60 fps": "ntsc60Fps2",
-  "A television titler inspired by the 1980s": "aTelevisionTitlerInspiredByThe",
+  "Broadcast title generator and analogue TV simulator": "aTelevisionTitlerInspiredByThe",
   "Project...": "project",
   "Rename...": "rename",
   "Save project": "saveProject",

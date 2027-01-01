@@ -102,6 +102,7 @@ function textPane() {
   const l = layer(),
     ff = [...new Set([...fonts, ...locals.keys()])];
   for (const name of [l.font, l.roleFont]) if (!ff.includes(name)) ff.push(name);
+  const options = ff.map((id) => [id, singleWeightFonts.get(id) || id]);
   const missing = ff.filter((k) => !availableFont(k) && (k === l.font || (l.roles && k === l.roleFont)));
   return (
     group(
@@ -113,7 +114,7 @@ function textPane() {
           ? `<div class="row" style="margin-top:5px">${sw('roles', 'Osobny styl wierszy z gwiazdką (*)')}</div>` +
             (l.roles
               ? sub('@startALineWithForExample') +
-                choose('roleFont', 'Krój dla *', ff) +
+                choose('roleFont', 'Krój dla *', options) +
                 slider('roleScale', 'Wysokość *', 40, 100, '%') +
                 colors('roleColour', 'Kolor *')
               : '')
@@ -121,7 +122,7 @@ function textPane() {
     ) +
     group(
       'Pismo',
-      `<div class="flex font"><label for="typeface">Krój</label><select id="typeface" aria-label="Krój pisma" data-bind="font">${opts(ff, l.font)}</select><button title="TTF, OTF, WOFF lub WOFF2" id="loadFont">Wczytaj font...</button></div>` +
+      `<div class="flex font"><label for="typeface">Krój</label><select id="typeface" aria-label="Krój pisma" data-bind="font">${opts(options, l.font)}</select><button title="TTF, OTF, WOFF lub WOFF2" id="loadFont">Wczytaj font...</button></div>` +
         (missing.length ? sub(esc(msg('missingFont', { name: missing.join(', ') }))) : '') +
         `<div class="row"><div class="flex">${sw('bold', 'Pogrubienie')}${sw('italic', 'Kursywa')}${sw('uppercase', 'Wersaliki')}</div>${alignmentButtons()}</div>` +
         slider('size', 'Wysokość', 8, 128, 'linii') +

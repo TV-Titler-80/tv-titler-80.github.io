@@ -44,6 +44,8 @@ Wysokość liter określa, ile linii obrazu zajmuje wielka litera H. Interlinia 
 
 Do podpisu z imieniem i nazwiskiem rozmówcy wypróbuj pogrubiony krój Inter o wysokości 30 linii, obrys o grubości 1 px i pełny cień przesunięty o 4 px. Do napisów końcowych dobrze pasuje Source Serif 4.
 
+Żeby porównać obie odmiany kroju Plansza ’77, wybierz **Projekt → Przykładowe projekty → Dziennik PL**. Zarówno w życzeniach, jak i na przewijanym pasku użyto odmiany **Plansza ’77 Raster**. Wybierz jedną z warstw i w zakładce **Tekst** zmień krój na **Plansza ’77 Regular**. Obie odmiany są dostępne także bez połączenia z internetem.
+
 Aby użyć własnego fontu, wybierz **Tekst → Wczytaj font** i wskaż plik TTF, OTF, WOFF lub WOFF2. Jeżeli plik zawiera pogrubioną odmianę kroju, pozostaw opcję **Pogrubienie** wyłączoną. Brakujące znaki przeglądarka może wyświetlić innym krojem. Edytor nie obsługuje składu od prawej do lewej.
 
 W sekcji **Sygnał → Raster znaków** możesz zmienić wygładzanie krawędzi i odstępy między literami. Jeśli cienkie poziome linie migoczą, zwiększ wartość filtra pionowego.
@@ -136,7 +138,7 @@ Pobraną wersję możesz uruchomić bez dostępu do internetu. Gdy korzystasz z 
 `,
 
   credits: `
-Autorem pomysłu na TV Titler 80 jest **Hubert Siemiński**. Zaprojektował interfejs, dobrał materiały porównawcze, przygotował przykładowe projekty i oceniał wygląd napisów oraz efekty wideo.
+Autorem pomysłu na TV Titler 80 jest **Hubert Siemiński**. Zaprojektował interfejs, dobrał materiały porównawcze, przygotował przykładowe projekty i oceniał wygląd napisów oraz efekty wideo. Zaprojektował również krój **Plansza ’77**, dostępny w odmianach Regular i Raster.
 
 W pracach nad programem wykorzystano **ChatGPT (OpenAI)** i narzędzia Codex. Pomogły w analizie źródeł, pisaniu kodu edytora i filtrów obrazu, testowaniu programu oraz przygotowaniu tłumaczeń i dokumentacji. Sam edytor działa bez usług AI.
 

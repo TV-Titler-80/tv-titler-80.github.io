@@ -34,7 +34,7 @@ The interface and built-in help are available in English and Polish. The editor 
 
 ## Sample projects
 
-Choose **Project → Sample projects** to edit any of these five scenes. Each uses colour bars as its background.
+Choose **Project → Sample projects** to edit any of these six scenes. [Open Dziennik PL](https://tv-titler-80.github.io/?project=dziennik-pl) to see Plansza ’77 Raster in a Polish New Year greeting.
 
 | Project | Try this |
 | --- | --- |
@@ -43,6 +43,7 @@ Choose **Project → Sample projects** to edit any of these five scenes. Each us
 | [NTSC · 1990s CG · VHS](projects/ntsc_1990s-cg_vhs.json) | Inspect the type against the SMPTE bars. |
 | [NTSC · Late 1990s CG · Betacam SP](projects/ntsc_late-1990s-cg_betacam-sp.json) | Compare this tape path with the NTSC VHS example. |
 | [Various Alphabets](projects/various-alphabets.json) | Check greetings in seven languages. Some scripts rely on system fonts. Full right-to-left layout is unsupported. |
+| [Dziennik PL](projects/dziennik-pl.json) | Compare the lettering on the title card and the moving ticker. Both use Plansza ’77 Raster with SECAM and VHS effects. |
 
 The [opening roll](projects/about-roll.json) is paused where you can read the first paragraph. Movie export starts at frame zero. To link directly to a sample, add its filename without `.json` to the editor URL, for example `?project=various-alphabets`.
 
@@ -149,8 +150,8 @@ No build step or runtime packages are required. The order of the classic scripts
 | `scripts/` | Side borders in `blanking.js`, video path in `signal.js`, tape models in `tape.js` and `betacam.js`, SECAM receiver in `secam.js`, playback blur and scheduled faults in `transport.js`, WebGL in `studiogl.js`. |
 | `scripts/` | File handling in `io.js`, video writers in `codecs.js`, language switching in `i18n.js`, help formatting and references in `help.js`. |
 | `languages/` | UI labels, help, privacy and credits. English is the fallback language. |
-| `projects/` | JSON sources for the introduction and five menu projects. `compat/projects.js` mirrors them for local use. |
-| `styles/`, `fonts/` | Stylesheets and 14 local WOFF2 files covering seven families in regular and bold. |
+| `projects/` | JSON sources for the introduction and six menu projects. `compat/projects.js` mirrors them for local use. |
+| `styles/`, `fonts/` | Stylesheets and 16 local WOFF2 files, including both versions of Plansza ’77. |
 | `images/`, `compat/` | Original JPEGs and byte-identical copies encoded in separate scripts for browsers that restrict canvas access on local file URLs. |
 | `examples/` | Nine PNG stills and five MP4 clips for this guide. The editor runs without them. |
 | `branding/` | [Black logo](branding/tv-titler_logo.svg), [white logo](branding/tv-titler_logo-white.svg), [app icon](branding/tv-titler_icon.svg), browser icons and GitHub artwork. |

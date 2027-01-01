@@ -19,7 +19,11 @@ Character sets varied by generator, broadcaster and country. The following sugge
 
 **Height** measures the capital H in scan lines. Check the result at the intended output size, especially after switching to a 480-line system.
 
-## Three setups using the bundled fonts
+## Four setups using the bundled fonts
+
+### Polish television announcement
+
+Open [Dziennik PL](https://tv-titler-80.github.io/?project=dziennik-pl) or choose **Project → Sample projects → Dziennik PL** offline. The greeting uses Plansza ’77 Raster at 30 lines and the ticker uses the same face at 20 lines. Switch to **Clean** under **Signal** to see the lettering before it passes through the SECAM and VHS filters. In **Text**, try **Plansza ’77 Regular** on the same line for comparison. Leave **Bold** off to see the original letterforms.
 
 ### Reporter caption
 
@@ -41,10 +45,13 @@ Watch the text in motion at its final size. Thin strokes and small, saturated re
 
 ## Bundled fonts
 
-The editor loads 14 local WOFF2 files covering seven families in regular (400) and bold (700). These contemporary typefaces work offline. The Google Fonts links below identify the sources.
+All 16 WOFF2 files are local and work offline. The seven Google Fonts families include regular and bold weights. Plansza ’77 Regular and Plansza ’77 Raster each come in one weight. You can choose either face for the main text or for lines marked with an asterisk.
+
+Projects that refer to local files named `Plansza77-Regular.ttf` or `Plansza77Raster-Regular.ttf` use the bundled faces automatically. The editor matches the filenames without the extension.
 
 | Family | Suggested use |
 | --- | --- |
+| [Plansza ’77 Regular and Raster](https://github.com/TV-Titler-80/plansza-77) by Hubert Siemiński | Polish broadcast captions, announcements and tickers |
 | [Inter](https://fonts.google.com/specimen/Inter) | News captions and lower thirds |
 | [Oswald](https://fonts.google.com/specimen/Oswald) | Short tickers and title cards |
 | [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) | Narrow strips and sports scores |

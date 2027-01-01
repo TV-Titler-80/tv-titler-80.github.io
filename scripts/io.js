@@ -468,7 +468,10 @@ async function openSample(id) {
 }
 const loadFaces = (names) =>
   Promise.allSettled(
-    names.flatMap((face) => [400, 700].map((w) => document.fonts.load(w + ' 24px "' + face + '"', 'ŁąźH')))
+    names.flatMap((face) => {
+      const weights = singleWeightFonts.has(face) ? [400] : [400, 700];
+      return weights.map((w) => document.fonts.load(w + ' 24px "' + face + '"', 'ŁąźH'));
+    })
   );
 async function boot() {
   const pictures = await Promise.allSettled(Object.keys(photos).map(openSample));

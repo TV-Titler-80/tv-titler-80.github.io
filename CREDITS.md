@@ -15,7 +15,8 @@ The filter code ships with this project. The editor has no external VHS effect e
 | Material | Licence or source |
 | --- | --- |
 | Application, tests, tools, documentation, original sample settings and UI translations | [MIT](LICENSE). Keep the copyright and permission notice when redistributing the software or substantial parts of it. |
-| Seven bundled font families | [SIL Open Font License 1.1 notices](licenses/) and [typeface sources](FONTS.md). |
+| [Plansza ’77](https://github.com/TV-Titler-80/plansza-77), Regular and Raster | Designed by Hubert Siemiński. The original WOFF2 files ship under the [SIL Open Font License 1.1](licenses/LICENSE-plansza-77.txt). |
+| Seven families from Google Fonts | [SIL Open Font License 1.1 notices](licenses/) and [typeface sources](FONTS.md). |
 | Lucide SVG icons, including paths derived from Feather | [ISC and MIT notices](licenses/LICENSE-Lucide.txt). |
 | [TV Titler 80 logo and “80” icon](branding/) | Original artwork supplied by Hubert Siemiński. The editor header, browser icons and GitHub graphics use these designs. |
 | Photographs and identical local fallback copies | [Image sources](images/SOURCES.txt). Jack E. Boucher (Historic American Buildings Survey), Nikater and Ercsaba74. See the linked collection and individual image records for the rights statements. |

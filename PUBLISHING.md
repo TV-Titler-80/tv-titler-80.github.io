@@ -52,6 +52,7 @@ Append the following suffixes to the editor address, including its trailing slas
 | --- | --- |
 | Introduction in English | Leave the address unchanged |
 | Polish interface | `?lang=pl` |
+| Dziennik PL with the Polish interface | `?lang=pl&project=dziennik-pl` |
 | Multilingual sample | `?project=various-alphabets` |
 | SECAM and VHS sample with the Polish interface | `?lang=pl&project=secam_early-1980s-cg_vhs` |
 | CPU and WebGL comparison | `tests/gpu.html` |

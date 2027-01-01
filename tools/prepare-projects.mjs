@@ -7,6 +7,7 @@ const ids = [
   'ntsc_1990s-cg_vhs',
   'ntsc_late-1990s-cg_betacam-sp',
   'various-alphabets',
+  'dziennik-pl',
 ];
 const projects = {};
 for (const id of ids) {

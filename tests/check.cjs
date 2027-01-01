@@ -30,7 +30,8 @@ assert(
 );
 assert(!/;base64,|<style>|<script>/.test(html));
 const fonts = [...css.matchAll(/\.\.\/fonts\/([\w-]+\.woff2)/g)];
-assert.equal(fonts.length, 14);
+assert.equal(fonts.length, 16);
+assert(read('licenses/LICENSE-plansza-77.txt').includes('SIL OPEN FONT LICENSE Version 1.1'));
 assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'fonts')).sort(), fonts.map((m) => m[1]).sort());
 for (const [, file] of fonts) assert.equal(read('fonts/' + file).slice(0, 4), 'wOF2');
 for (const id of ['building', 'meadow', 'parliament']) {
